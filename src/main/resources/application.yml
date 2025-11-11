@@ -1,0 +1,19 @@
+bfh:
+  name: Nirnay Jain
+  regNo: PES1UG22CS394
+  email: nirnay703@gmail.com
+  finalQuery: "SELECT e.emp_id, e.first_name, e.last_name, d.department_name, COUNT(e2.emp_id) AS younger_employees_count FROM employee e JOIN department d ON d.department_id = e.department LEFT JOIN employee e2 ON e2.department = e.department AND e2.dob > e.dob GROUP BY e.emp_id, e.first_name, e.last_name, d.department_name ORDER BY e.emp_id DESC"
+  generateWebhookUrl: "https://bfhldevapigw.healthrx.co.in/hiring/generateWebhook/JAVA"
+
+logging:
+  level:
+    root: INFO
+    org.springframework.web.reactive.function.client.ExchangeFunctions: INFO
+
+spring:
+  main:
+    web-application-type: none
+server:
+  port: 0
+
+
